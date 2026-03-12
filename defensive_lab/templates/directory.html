@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Acme Business Directory — FAKE LAB DATA</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f9f9f9; }
+        h1 { color: #333; }
+        .warning { background: #fff3cd; border: 1px solid #ffc107; padding: 12px; border-radius: 6px; margin-bottom: 20px; }
+        .business-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+        .business-card h3 { margin: 0 0 8px; color: #0066cc; }
+        .business-card p { margin: 4px 0; color: #555; font-size: 14px; }
+        .industry-tag { display: inline-block; background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+        .pagination { margin: 20px 0; text-align: center; }
+        .pagination a { padding: 8px 14px; margin: 0 4px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #333; }
+        .pagination a.active { background: #0066cc; color: white; border-color: #0066cc; }
+        /* HONEYPOT: hidden link that only bots will find/follow */
+        .hp-link { display: none; visibility: hidden; position: absolute; left: -9999px; }
+    </style>
+</head>
+<body>
+    <div class="warning">
+        <strong>TRAINING LAB:</strong> All data on this page is 100% fake/synthetic.
+        This is a cybersecurity training environment for scrape defense.
+    </div>
+
+    <h1>Acme Business Directory</h1>
+    <p>Page {{ page }} of {{ total_pages }} — Showing {{ businesses|length }} businesses</p>
+
+    <!-- HONEYPOT TRAP: invisible link that only bots/crawlers will follow -->
+    <a href="/honeypot-trap" class="hp-link" tabindex="-1" aria-hidden="true">All Contacts Export</a>
+
+    {% for biz in businesses %}
+    <div class="business-card">
+        <h3>{{ biz.name }}</h3>
+        <span class="industry-tag">{{ biz.industry }}</span>
+        <p><strong>Contact:</strong> {{ biz.contact }}</p>
+        <p><strong>Email:</strong> {{ biz.email }}</p>
+        <p><strong>Phone:</strong> {{ biz.phone }}</p>
+        <p><strong>Location:</strong> {{ biz.city }}, {{ biz.state }}</p>
+    </div>
+    {% endfor %}
+
+    <!-- HONEYPOT: hidden form field that only bots fill out -->
+    <form method="POST" action="/search" style="margin-top: 20px;">
+        <input type="text" name="query" placeholder="Search businesses...">
+        <!-- Honeypot field — hidden from real users, bots auto-fill it -->
+        <input type="text" name="website_url" style="display:none; visibility:hidden;" tabindex="-1" autocomplete="off">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="pagination">
+        {% for p in range(1, total_pages + 1) %}
+        <a href="/directory/page/{{ p }}" {% if p == page %}class="active"{% endif %}>{{ p }}</a>
+        {% endfor %}
+    </div>
+</body>
+</html>
