@@ -1,0 +1,1097 @@
+/* ============================================
+   SMEPRO ORCHESTRATOR — Microsoft Fluent Design
+   Professional dark theme with clean typography
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Microsoft Fluent-inspired palette */
+  --accent: #0078D4;
+  --accent-hover: #1A8AE8;
+  --accent-light: #60CDFF;
+  --accent-subtle: rgba(0, 120, 212, 0.12);
+
+  /* Surfaces — dark mode */
+  --bg-app: #1B1B1F;
+  --bg-sidebar: #1F1F23;
+  --bg-surface: #2D2D30;
+  --bg-surface-hover: #3A3A3D;
+  --bg-card: #2D2D30;
+  --bg-card-hover: #383838;
+  --bg-input: #2D2D30;
+  --bg-input-focus: #323236;
+
+  /* Text */
+  --text-primary: #E4E4E8;
+  --text-secondary: #A0A0A8;
+  --text-muted: #6D6D78;
+  --text-accent: #60CDFF;
+
+  /* Borders */
+  --border: #3A3A3D;
+  --border-subtle: #2E2E32;
+  --border-focus: #0078D4;
+
+  /* Misc */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+  --radius-pill: 100px;
+  --transition: all 0.15s ease;
+  --sidebar-width: 260px;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   App Layout
+   ============================================ */
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ============================================
+   Sidebar — Gemini-identical layout
+   ============================================ */
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 12px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 12px;
+}
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.new-chat-btn:hover {
+  background: var(--bg-surface);
+}
+
+.new-chat-btn .material-icons-outlined {
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: var(--bg-surface);
+}
+
+.nav-item .material-icons-outlined {
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.nav-section {
+  margin-top: 20px;
+}
+
+.nav-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.nav-section-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 4px 12px 6px;
+}
+
+.nav-expand {
+  font-size: 18px !important;
+  color: var(--text-muted);
+}
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 4px;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.session-item:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.session-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-bottom {
+  padding-top: 8px;
+}
+
+/* ============================================
+   Icon button (reusable)
+   ============================================ */
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+}
+
+.icon-btn:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.icon-btn .material-icons-outlined {
+  font-size: 22px;
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+/* ============================================
+   Top Header — Gemini-identical
+   ============================================ */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  min-height: 52px;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.header-brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.3px;
+}
+
+.header-center {
+  flex: 1;
+  text-align: center;
+}
+
+.header-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.header-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.profile-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.profile-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ============================================
+   Chat Area
+   ============================================ */
+
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* Welcome Screen — Gemini-identical layout */
+.welcome-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.welcome-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #0078D4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.welcome-icon .material-icons-outlined {
+  font-size: 28px;
+  color: white;
+}
+
+.welcome-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.welcome-byline {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.welcome-description {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.suggestion-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.suggestion-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  min-height: 110px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: flex-start;
+}
+
+.suggestion-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+}
+
+.suggestion-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.suggestion-card:hover .suggestion-text {
+  color: var(--text-primary);
+}
+
+/* Messages */
+.messages-container {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 16px 0;
+  flex: 1;
+  overflow-y: auto;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.messages-container.active {
+  display: flex;
+}
+
+/* ============================================
+   Message Styles — Claude/Gemini hybrid
+   ============================================ */
+
+.message {
+  padding: 20px 24px;
+  animation: fadeIn 0.3s ease;
+}
+
+.message.user-message {
+  /* subtle right-aligned feel */
+}
+
+.message.ai-message {
+  /* full-width response */
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.message-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.user-message .message-avatar {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.ai-message .message-avatar {
+  background: var(--accent);
+  color: white;
+}
+
+.message-sender {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.message-body {
+  padding-left: 40px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   AI Response Rich Formatting
+   ============================================ */
+
+.message-body h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 20px 0 10px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.message-body h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+  color: var(--text-primary);
+}
+
+.message-body h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  color: var(--text-primary);
+}
+
+.message-body p {
+  margin: 8px 0;
+}
+
+.message-body ul, .message-body ol {
+  margin: 10px 0;
+  padding-left: 24px;
+}
+
+.message-body li {
+  margin: 5px 0;
+  line-height: 1.7;
+}
+
+.message-body li::marker {
+  color: var(--accent-light);
+}
+
+.message-body strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.message-body a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.message-body a:hover {
+  text-decoration: underline;
+}
+
+.message-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 10px 16px;
+  margin: 14px 0;
+  background: var(--accent-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.message-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+/* Code blocks — VS-style dark */
+.message-body pre {
+  background: #1E1E1E;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0;
+  margin: 14px 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #252526;
+  border-bottom: 1px solid #333;
+  font-size: 11.5px;
+  color: #858585;
+}
+
+.code-lang {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.copy-code-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #858585;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.copy-code-btn:hover {
+  background: #333;
+  color: #CCC;
+}
+
+.copy-code-btn .material-icons-outlined {
+  font-size: 14px;
+}
+
+.message-body pre code {
+  display: block;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+  color: #D4D4D4;
+  background: none;
+  border-radius: 0;
+}
+
+.message-body code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+  background: rgba(0, 120, 212, 0.1);
+  color: var(--accent-light);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+}
+
+.message-body pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Tables */
+.message-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.message-body th, .message-body td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.message-body th {
+  background: var(--bg-surface);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.message-body td {
+  color: var(--text-secondary);
+}
+
+/* Action items — interactive cards */
+.action-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.action-item:hover {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.action-item .action-icon {
+  color: var(--accent);
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.action-item .action-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.action-item .action-text strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Thinking block */
+.thinking-block {
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  margin: 12px 0;
+  background: var(--accent-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.thinking-block .thinking-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-light);
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.thinking-block .thinking-content {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Message action buttons */
+.message-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 14px;
+  padding-left: 40px;
+}
+
+.msg-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.msg-action-btn:hover {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.msg-action-btn .material-icons-outlined {
+  font-size: 16px;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0;
+}
+
+.typing-indicator span {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.25; transform: scale(0.8); }
+  30% { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================
+   Input Area — Gemini-identical layout
+   ============================================ */
+
+.input-area {
+  padding: 0 24px 16px;
+  max-width: 848px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.input-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 14px 20px 8px;
+  transition: var(--transition);
+  background: var(--bg-input);
+}
+
+.input-container:focus-within {
+  border-color: var(--border-focus);
+  background: var(--bg-input-focus);
+}
+
+.message-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: transparent;
+  min-height: 24px;
+  max-height: 200px;
+}
+
+.message-input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+
+.input-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.agent-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--accent-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-light);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.agent-chip:hover {
+  background: rgba(0, 120, 212, 0.2);
+}
+
+.chip-icon {
+  font-size: 16px !important;
+  color: var(--accent-light);
+}
+
+.chip-close {
+  font-size: 16px !important;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.chip-close:hover {
+  color: var(--text-secondary);
+}
+
+.model-selector {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 8px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  position: relative;
+}
+
+.model-selector:hover {
+  background: var(--bg-surface);
+}
+
+.model-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.model-arrow {
+  font-size: 18px !important;
+  color: var(--text-muted);
+}
+
+.model-dropdown {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 170px;
+  padding: 4px;
+  z-index: 100;
+  margin-bottom: 6px;
+}
+
+.model-dropdown.open {
+  display: block;
+}
+
+.model-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.model-option:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.model-option.active {
+  color: var(--accent-light);
+  background: var(--accent-subtle);
+}
+
+.model-option .material-icons-outlined {
+  font-size: 18px;
+}
+
+.send-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--accent);
+}
+
+.send-btn:hover {
+  background: var(--accent-subtle);
+}
+
+.send-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+.send-btn .material-icons-outlined {
+  font-size: 22px;
+}
+
+/* Input extras — Sources & Files (Gemini-style) */
+.input-extras {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.extra-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  padding: 10px 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  justify-content: center;
+}
+
+.extra-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.extra-btn .material-icons-outlined {
+  font-size: 18px;
+  color: var(--accent-light);
+}
+
+.extra-arrow {
+  font-size: 18px !important;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Streaming cursor
+   ============================================ */
+
+.streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--accent-light);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Scrollbar — thin, dark
+   ============================================ */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-surface-hover); }
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 900px) {
+  .suggestion-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+  .message {
+    padding: 16px;
+  }
+  .input-area {
+    padding: 0 12px 12px;
+  }
+  .welcome-title {
+    font-size: 28px;
+  }
+  .suggestion-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

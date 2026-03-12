@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMEPRO : Autonomous Engine</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-header">
+          <button class="icon-btn" id="menuToggle">
+            <span class="material-icons-outlined">menu</span>
+          </button>
+          <button class="icon-btn" id="searchToggle">
+            <span class="material-icons-outlined">search</span>
+          </button>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+          <span class="material-icons-outlined">edit_square</span>
+          <span class="btn-label">New chat</span>
+        </button>
+
+        <a href="#" class="nav-item">
+          <span class="material-icons-outlined">auto_awesome</span>
+          <span class="nav-label">My stuff</span>
+        </a>
+
+        <div class="nav-section">
+          <div class="nav-section-header">
+            <span class="nav-section-title">Agents</span>
+            <span class="material-icons-outlined nav-expand">chevron_right</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">Chats</span>
+          <div class="session-list" id="sessionList">
+            <a href="#" class="session-item">
+              <span class="session-text">SMEPro Product Architecture and De...</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="#" class="nav-item" id="settingsBtn">
+          <span class="material-icons-outlined">settings</span>
+          <span class="nav-label">Settings & help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <span class="header-brand">SMEPRO</span>
+        </div>
+        <div class="header-center">
+          <span class="header-title">Orchestrator</span>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn">
+            <span class="material-icons-outlined">more_vert</span>
+          </button>
+          <div class="header-profile">
+            <span class="profile-badge">WORK</span>
+            <div class="profile-avatar" id="profileAvatar">S</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">
+            <span class="material-icons-outlined">code</span>
+          </div>
+          <h1 class="welcome-title">Orchestrator</h1>
+          <p class="welcome-byline">by SMEPRO</p>
+          <p class="welcome-description">Request. Build. Orchestrate. Get the help you need to build your projects and automate as you go.</p>
+
+          <div class="suggestion-cards">
+            <div class="suggestion-card" data-prompt="Help me build a REST API for my project.">
+              <span class="suggestion-text">Help me build a REST API for my project.</span>
+            </div>
+            <div class="suggestion-card" data-prompt="Help me update my website tracking code.">
+              <span class="suggestion-text">Help me update my website tracking code.</span>
+            </div>
+            <div class="suggestion-card" data-prompt="Build a simple app for my business.">
+              <span class="suggestion-text">Build a simple app for my business.</span>
+            </div>
+            <div class="suggestion-card" data-prompt="How do I deploy a containerized application?">
+              <span class="suggestion-text">How do I deploy a containerized application?</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer"></div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-container" id="inputContainer">
+          <textarea
+            class="message-input"
+            id="messageInput"
+            placeholder="What do you want to build?"
+            rows="1"
+          ></textarea>
+          <div class="input-footer">
+            <div class="input-footer-left">
+              <button class="icon-btn" id="attachBtn" title="Attach">
+                <span class="material-icons-outlined">add</span>
+              </button>
+              <button class="icon-btn" id="tuneBtn" title="Options">
+                <span class="material-icons-outlined">tune</span>
+              </button>
+              <button class="agent-chip" id="agentChip">
+                <span class="material-icons-outlined chip-icon">auto_awesome</span>
+                <span class="chip-label">Executive Agent</span>
+                <span class="material-icons-outlined chip-close" id="chipClose">close</span>
+              </button>
+            </div>
+            <div class="input-footer-right">
+              <div class="model-selector" id="modelSelector">
+                <span class="model-name" id="modelName">Fast</span>
+                <span class="material-icons-outlined model-arrow">expand_more</span>
+                <div class="model-dropdown" id="modelDropdown">
+                  <div class="model-option active" data-model="fast">
+                    <span class="material-icons-outlined">bolt</span> Fast
+                  </div>
+                  <div class="model-option" data-model="balanced">
+                    <span class="material-icons-outlined">balance</span> Balanced
+                  </div>
+                  <div class="model-option" data-model="precise">
+                    <span class="material-icons-outlined">precision_manufacturing</span> Precise
+                  </div>
+                </div>
+              </div>
+              <button class="icon-btn" id="micBtn" title="Voice input">
+                <span class="material-icons-outlined">mic</span>
+              </button>
+              <button class="send-btn" id="sendBtn" title="Send">
+                <span class="material-icons-outlined">send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="input-extras">
+          <button class="extra-btn" id="sourcesBtn">
+            <span class="material-icons-outlined">travel_explore</span>
+            <span>Sources</span>
+            <span class="material-icons-outlined extra-arrow">expand_more</span>
+          </button>
+          <button class="extra-btn" id="filesBtn">
+            <span class="material-icons-outlined">upload_file</span>
+            <span>Files</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
